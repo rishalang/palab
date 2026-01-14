@@ -1,0 +1,228 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* GENERAL */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #2c3e50;
+    padding-top: 80px;
+}
+
+/* BRAND NAME */
+.brand-name {
+    font-weight: bold;
+    font-size: 20px;
+    color: #1f2937;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* NAVBAR TOGGLER */
+.navbar-toggler {
+    border: none;
+}
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+/* HERO SECTION */
+#home {
+    position: relative;
+}
+
+.banner {
+    min-height: 90vh;
+    background-image: url("picture/premium_photo-1664461663120-b39152ba92ae.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+#home::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+}
+
+.banner .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Flex row for H1 + cards */
+.row.align-items-center {
+    display: flex;
+    align-items: center;
+}
+
+/* PROFILE */
+.profile-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid white;
+}
+
+.profile-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.quote {
+    margin-left: 15px;
+    font-size: 22px;
+    font-style: italic;
+    color: white;
+}
+
+/* TEXT */
+.banner-left h1 {
+    font-size: 64px;
+    color: white;
+    margin-bottom: 0;
+}
+
+.banner-left p {
+    font-size: 18px;
+    color: white;
+}
+
+/* BUTTON */
+.btn-brand {
+    border: 2px solid white;
+    color: white;
+    background: transparent;
+}
+.btn-brand:hover {
+    background: white;
+    color: #111;
+}
+
+/* HERO CARDS */
+.hero-cards-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Right side on large screens */
+    gap: 20px;
+    margin-left: auto; /* Push to right */
+}
+
+/* Single card styling */
+.hero-card {
+    width: 220px;
+    height: 280px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Transparent black overlay */
+.overlay-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.2);
+    transition: background 0.3s;
+    z-index: 1;
+}
+
+.overlay-card:hover::before {
+    background: rgba(0,0,0,0.5);
+}
+
+/* Card content above overlay */
+.overlay-card .card-body,
+.overlay-card .card-title,
+.overlay-card .card-text,
+.overlay-card .btn {
+    position: relative;
+    z-index: 2;
+}
+
+/* FOOTER */
+.footer {
+    background: #111827;
+    padding: 50px 0;
+}
+
+.footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer p,
+.footer li {
+    font-size: 14px;
+    color: #d1d5db;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 991px) {
+    .row.align-items-center {
+        flex-direction: column; /* stack H1 + cards */
+        align-items: center;
+    }
+
+    .banner-left {
+        text-align: center;
+    }
+
+    /* Center hero cards on smaller screens */
+    .hero-cards-wrapper {
+        align-items: center !important; /* Center horizontally */
+        margin-left: 0 !important;      /* Remove auto push */
+        margin-top: 20px;
+        width: 100%;                     /* full width container */
+    }
+
+    /* Ensure Bootstrap col-lg-4 doesn't restrict width */
+    .hero-cards-wrapper.col-lg-4 {
+        flex: none;
+        max-width: none;
+    }
+
+    .banner-left h1 {
+        font-size: 40px;
+    }
+
+    .profile-container {
+        flex-direction: column;
+    }
+
+    .quote {
+        margin: 10px 0 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .banner-left h1 {
+        font-size: 32px;
+    }
+
+    .banner-left p {
+        font-size: 14px;
+    }
+
+    .profile-pic {
+        width: 70px;
+        height: 70px;
+    }
+}
